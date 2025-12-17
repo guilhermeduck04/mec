@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 8%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 175 80% 50%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 30 90% 55%;
+    --secondary-foreground: 220 20% 8%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 200 15% 55%;
+
+    --accent: 175 60% 35%;
+    --accent-foreground: 200 20% 95%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 200 20% 95%;
+
+    --success: 145 70% 45%;
+    --success-foreground: 220 20% 8%;
+
+    --warning: 40 90% 50%;
+    --warning-foreground: 220 20% 8%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 15%;
+    --ring: 175 80% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(175 80% 50%) 0%, hsl(195 80% 45%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 25% 14%) 0%, hsl(220 25% 10%) 100%);
+    --gradient-glow: radial-gradient(circle at center, hsl(175 80% 50% / 0.15) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsl(175 80% 50% / 0.3), 0 0 40px hsl(175 80% 50% / 0.1);
+    --shadow-card: 0 8px 32px hsl(220 50% 5% / 0.5);
+    --shadow-inset: inset 0 1px 0 hsl(200 20% 95% / 0.05);
+
+    /* Glassmorphism */
+    --glass-bg: hsl(220 25% 12% / 0.8);
+    --glass-border: hsl(200 20% 95% / 0.1);
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 200 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-rajdhani antialiased;
+    background-image: 
+      radial-gradient(ellipse at 0% 50%, hsl(175 80% 50% / 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 100% 100%, hsl(30 90% 55% / 0.02) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-lg;
+    box-shadow: var(--shadow-card), var(--shadow-inset);
+  }
+
+  .neon-border {
+    @apply relative;
+    box-shadow: var(--shadow-neon);
+  }
+
+  .neon-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg pointer-events-none;
+    background: var(--gradient-primary);
+    opacity: 0.1;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    padding: 1px;
+  }
+
+  .status-bar {
+    @apply h-2 rounded-full bg-muted overflow-hidden;
+  }
+
+  .status-bar-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+  }
+
+  .menu-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 cursor-pointer;
+    @apply hover:bg-accent/20 hover:translate-x-1;
+  }
+
+  .menu-item.active {
+    @apply bg-primary/20 border-l-2 border-primary;
+    box-shadow: inset 4px 0 12px hsl(175 80% 50% / 0.1);
+  }
+
+  .service-card {
+    @apply glass-panel p-4 transition-all duration-300 cursor-pointer;
+    @apply hover:scale-[1.02] hover:border-primary/50;
+  }
+
+  .service-card:hover {
+    box-shadow: var(--shadow-card), var(--shadow-neon);
+  }
+
+  .part-item {
+    @apply flex items-center justify-between p-3 rounded-lg bg-muted/30 transition-all duration-200;
+    @apply hover:bg-muted/50;
+  }
+
+  .icon-glow {
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-rajdhani {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.4s ease-out;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.5s ease-out;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  50% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 16px currentColor);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spark {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.5);
+    opacity: 0.5;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-spark {
+  animation: spark 0.5s ease-in-out infinite;
+}
